@@ -113,7 +113,7 @@ services:
       - secrets:/run/lakka/secrets
 
   valkey:
-    image: valkey/valkey:9.1.3-trixie
+    image: valkey/valkey:9.2.1-trixie
     restart: unless-stopped
     depends_on:
       init:
