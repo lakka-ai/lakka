@@ -46,18 +46,18 @@ git grep -nE "image: |_IMAGE|@sha256:|FROM |ARG [A-Z_]*IMAGE" -- docker scripts 
 
 Known pins, as a checklist (the search above is the source of truth):
 
-| What | Where |
-|---|---|
-| Node | `.nvmrc`, `docker/Dockerfile` (`ARG NODE_IMAGE`), `docker/compose.e2e.yaml`, `docker/compose.demo.yaml`, `ARCHITECTURE.md` |
-| Postgres (pgvector) | `docker/compose.yaml`, `docker/compose.dev.yaml`, `test/integration/context.ts`, the `ci.yml` integration matrix, `scripts/ci-local.sh` (`run_integration`) |
-| Valkey | `docker/compose.yaml`, `docker/compose.dev.yaml`, `test/integration/context.ts`, `ARCHITECTURE.md` |
-| Go and Debian for Caddy | `docker/caddy.Dockerfile` (`GO_IMAGE`, `DEBIAN_IMAGE`) |
-| Caddy and its modules | `docker/caddy/go.mod`, `go.sum` |
-| Keycloak, Dex | `docker/compose.e2e.yaml`, `test/integration/keycloak.ts`, `test/integration/dex.ts` |
-| Open WebUI, LibreChat, MongoDB | `docker/compose.compat.yaml` |
-| Trivy | `scripts/scan.sh` |
-| actionlint | `package.json` (`lint:workflows`) |
-| GitHub Actions | `.github/workflows/*.yml`, pinned by SHA with a `# vX.Y.Z` comment |
+| What                           | Where                                                                                                                                                       |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Node                           | `.nvmrc`, `docker/Dockerfile` (`ARG NODE_IMAGE`), `docker/compose.e2e.yaml`, `docker/compose.demo.yaml`, `ARCHITECTURE.md`                                  |
+| Postgres (pgvector)            | `docker/compose.yaml`, `docker/compose.dev.yaml`, `test/integration/context.ts`, the `ci.yml` integration matrix, `scripts/ci-local.sh` (`run_integration`) |
+| Valkey                         | `docker/compose.yaml`, `docker/compose.dev.yaml`, `test/integration/context.ts`, `ARCHITECTURE.md`                                                          |
+| Go and Debian for Caddy        | `docker/caddy.Dockerfile` (`GO_IMAGE`, `DEBIAN_IMAGE`)                                                                                                      |
+| Caddy and its modules          | `docker/caddy/go.mod`, `go.sum`                                                                                                                             |
+| Keycloak, Dex                  | `docker/compose.e2e.yaml`, `test/integration/keycloak.ts`, `test/integration/dex.ts`                                                                        |
+| Open WebUI, LibreChat, MongoDB | `docker/compose.compat.yaml`                                                                                                                                |
+| Trivy                          | `scripts/scan.sh`                                                                                                                                           |
+| actionlint                     | `package.json` (`lint:workflows`)                                                                                                                           |
+| GitHub Actions                 | `.github/workflows/*.yml`, pinned by SHA with a `# vX.Y.Z` comment                                                                                          |
 
 Then search the docs for the old version strings, since prose names versions too:
 `git grep -n "<old version>"` for each one you bump.
@@ -191,16 +191,16 @@ TL-1
 Use `fix(deps):` when the commit fixes a CVE and name the CVEs in the subject. Requirement IDs
 must be real: look each one up in `docs/requirements.md` instead of guessing. The usual ones:
 
-| Group | IDs |
-|---|---|
-| Test images, compat apps | API-6, NF-C1 (Keycloak and Dex: ID-2) |
-| Auth (better-auth) | ID-2 |
-| Any CVE fix, scanning | NF-S7 |
-| AI SDK and providers | PR-4 (BG-5 if usage or cost reporting is touched) |
-| MCP SDK | TL-1 |
-| OpenTelemetry | OB-1 |
-| Web packages, browsers | NF-A1, NF-C3 |
-| onnxruntime, classifier model | RT-4, NF-D5 |
+| Group                         | IDs                                               |
+| ----------------------------- | ------------------------------------------------- |
+| Test images, compat apps      | API-6, NF-C1 (Keycloak and Dex: ID-2)             |
+| Auth (better-auth)            | ID-2                                              |
+| Any CVE fix, scanning         | NF-S7                                             |
+| AI SDK and providers          | PR-4 (BG-5 if usage or cost reporting is touched) |
+| MCP SDK                       | TL-1                                              |
+| OpenTelemetry                 | OB-1                                              |
+| Web packages, browsers        | NF-A1, NF-C3                                      |
+| onnxruntime, classifier model | RT-4, NF-D5                                       |
 
 `pnpm check:dco` before asking to push.
 

@@ -51,6 +51,7 @@ Find them now, not after the tag.
    ```
 
    The same for `ghcr.io/lakka-ai/lakka-caddy`. Delete the `.tar` files afterwards.
+
 2. Scan main's lockfile at every severity (`scripts/scan.sh` gates only HIGH and CRITICAL):
 
    ```
