@@ -95,7 +95,7 @@ run_site() {
 
 run_integration() {
   pnpm install --frozen-lockfile
-  LAKKA_TEST_POSTGRES_IMAGE="pgvector/pgvector:0.8.6-$1-trixie" pnpm test:integration
+  LAKKA_TEST_POSTGRES_IMAGE="pgvector/pgvector:0.8.7-$1-trixie" pnpm test:integration
 }
 
 run_image() {

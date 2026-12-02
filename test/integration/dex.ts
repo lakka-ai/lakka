@@ -7,7 +7,7 @@ import type { StartedTestContainer } from 'testcontainers';
  * only, in memory, no approval screen. Every test user's password is "password".
  */
 
-export const DEX_IMAGE = 'ghcr.io/dexidp/dex:v2.45.1-distroless';
+export const DEX_IMAGE = 'ghcr.io/dexidp/dex:v2.46.1-distroless';
 export const DEX_CLIENT_ID = 'lakka-tests';
 export const DEX_CLIENT_SECRET = 'dex-client-secret-for-tests-only';
 export const DEX_PASSWORD = 'password';
