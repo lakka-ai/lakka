@@ -13,11 +13,11 @@
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
-    "@ai-sdk/anthropic": "4.0.112",
-    "@ai-sdk/google": "4.0.129",
-    "@ai-sdk/openai": "4.0.126",
-    "@ai-sdk/openai-compatible": "3.0.97",
-    "@ai-sdk/provider": "4.0.39",
+    "@ai-sdk/anthropic": "4.0.119",
+    "@ai-sdk/google": "4.0.137",
+    "@ai-sdk/openai": "4.0.133",
+    "@ai-sdk/openai-compatible": "3.0.103",
+    "@ai-sdk/provider": "4.0.40",
     "@better-auth/sso": "1.7.30",
     "@huggingface/tokenizers": "0.2.0",
     "@lakka/contracts": "workspace:*",
