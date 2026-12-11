@@ -137,7 +137,7 @@ test/          cross-package tests: boundaries, integration fixtures, e2e, patte
                compat, upgrade, sandbox, site
 models/        classifier weights (fetched, not committed; manifest and reference are committed)
 feed/          the signed price feed, `catalogue-v1.json` (ADR 0116)
-patches/       pnpm patches to dependencies (react-aria, ADR 0103; VitePress, ADR 0120)
+patches/       pnpm patches to dependencies (react-aria, ADR 0103 and 0130; VitePress, ADR 0120)
 docs/          specs, ADRs, gates, the operator guide, the site's landing page, the approved UI
                design
 ```
@@ -1488,6 +1488,8 @@ It has no privileged access: it is an HTTP client of the api, like any other.
     one shared list of axe exceptions is [`test/axe.ts`](test/axe.ts).
   - react-aria is patched so that a filtered list reports correct positions to screen readers
     (`patches/`, ADR 0103).
+    The same patch ends an overlay's enter or exit state when its animation is cancelled
+    (ADR 0130).
 - **Chat** ([`$workspaceId_.chat.tsx`](apps/web/src/routes/_app/workspaces/$workspaceId_.chat.tsx),
   [`lib/chat.ts`](apps/web/src/lib/chat.ts)).
   - It posts to `/v1/chat/completions` with the workspace and conversation headers and parses SSE

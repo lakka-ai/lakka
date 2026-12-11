@@ -26,6 +26,7 @@ allowBuilds:
 # Fixes to dependencies until upstream releases them; each names its ADR. Delete a patch when the
 # version it targets is upgraded past the fix.
 patchedDependencies:
+  # Filtered list positions (ADR 0103) and cancelled overlay animations (ADR 0130).
   react-aria@3.54.0: patches/react-aria@3.54.0.patch
   # The search dialog's roles (ADR 0120).
   vitepress@2.0.0-alpha.20: patches/vitepress@2.0.0-alpha.20.patch

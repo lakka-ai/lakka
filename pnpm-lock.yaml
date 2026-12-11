@@ -186,7 +186,7 @@ overrides:
   better-auth>@tanstack/react-start: 0.0.0
 
 patchedDependencies:
-  react-aria@3.54.0: 43ecd2ec56eda95b009d5f2d5263bf5ec952ded2fce698d368107bdca8781520
+  react-aria@3.54.0: e60bae36ae35e1f82dbe2ee44098af4fe95583ed38c6d57f9d901ae1322d0941
   vitepress@2.0.0-alpha.20: 0fed768990af840a0c765191f2e5219c1771bf30e824732b714b54501cef7aa1
 
 importers:
@@ -292,7 +292,7 @@ importers:
         version: 5.3.1
       '@heroui/react':
         specifier: 3.2.9
-        version: 3.2.9(@internationalized/date@3.12.4)(react-aria-components@1.23.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-aria@3.54.0(patch_hash=43ecd2ec56eda95b009d5f2d5263bf5ec952ded2fce698d368107bdca8781520)(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5)
+        version: 3.2.9(@internationalized/date@3.12.4)(react-aria-components@1.23.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-aria@3.54.0(patch_hash=e60bae36ae35e1f82dbe2ee44098af4fe95583ed38c6d57f9d901ae1322d0941)(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5)
       '@heroui/styles':
         specifier: 3.2.9
         version: 3.2.9(tailwindcss@4.3.5)
@@ -325,7 +325,7 @@ importers:
         version: 19.3.1
       react-aria:
         specifier: 3.54.0
-        version: 3.54.0(patch_hash=43ecd2ec56eda95b009d5f2d5263bf5ec952ded2fce698d368107bdca8781520)(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 3.54.0(patch_hash=e60bae36ae35e1f82dbe2ee44098af4fe95583ed38c6d57f9d901ae1322d0941)(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react-aria-components:
         specifier: 1.23.0
         version: 1.23.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -5710,13 +5710,13 @@ snapshots:
       protobufjs: 7.6.6
       yargs: 17.7.3
 
-  '@heroui/react@3.2.9(@internationalized/date@3.12.4)(react-aria-components@1.23.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-aria@3.54.0(patch_hash=43ecd2ec56eda95b009d5f2d5263bf5ec952ded2fce698d368107bdca8781520)(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5)':
+  '@heroui/react@3.2.9(@internationalized/date@3.12.4)(react-aria-components@1.23.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-aria@3.54.0(patch_hash=e60bae36ae35e1f82dbe2ee44098af4fe95583ed38c6d57f9d901ae1322d0941)(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5)':
     dependencies:
       '@heroui/styles': 3.2.9(tailwindcss@4.3.5)
       '@internationalized/date': 3.12.4
       input-otp: 1.5.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
-      react-aria: 3.54.0(patch_hash=43ecd2ec56eda95b009d5f2d5263bf5ec952ded2fce698d368107bdca8781520)(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react-aria: 3.54.0(patch_hash=e60bae36ae35e1f82dbe2ee44098af4fe95583ed38c6d57f9d901ae1322d0941)(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react-aria-components: 1.23.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react-dom: 19.3.1(react@19.3.1)
       tailwind-variants: 4.1.0
@@ -6189,7 +6189,7 @@ snapshots:
     dependencies:
       '@swc/helpers': 0.5.23
       react: 19.3.1
-      react-aria: 3.54.0(patch_hash=43ecd2ec56eda95b009d5f2d5263bf5ec952ded2fce698d368107bdca8781520)(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react-aria: 3.54.0(patch_hash=e60bae36ae35e1f82dbe2ee44098af4fe95583ed38c6d57f9d901ae1322d0941)(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react-dom: 19.3.1(react@19.3.1)
     transitivePeerDependencies:
       - '@types/react'
@@ -6198,7 +6198,7 @@ snapshots:
     dependencies:
       '@swc/helpers': 0.5.23
       react: 19.3.1
-      react-aria: 3.54.0(patch_hash=43ecd2ec56eda95b009d5f2d5263bf5ec952ded2fce698d368107bdca8781520)(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react-aria: 3.54.0(patch_hash=e60bae36ae35e1f82dbe2ee44098af4fe95583ed38c6d57f9d901ae1322d0941)(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react-dom: 19.3.1(react@19.3.1)
       react-stately: 3.51.0(react@19.3.1)
     transitivePeerDependencies:
@@ -8726,14 +8726,14 @@ snapshots:
       '@swc/helpers': 0.5.23
       client-only: 0.0.1
       react: 19.3.1
-      react-aria: 3.54.0(patch_hash=43ecd2ec56eda95b009d5f2d5263bf5ec952ded2fce698d368107bdca8781520)(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react-aria: 3.54.0(patch_hash=e60bae36ae35e1f82dbe2ee44098af4fe95583ed38c6d57f9d901ae1322d0941)(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react-dom: 19.3.1(react@19.3.1)
       react-stately: 3.52.0(@types/react@19.3.3)(react@19.3.1)
       use-sync-external-store: 1.7.0(react@19.3.1)
     optionalDependencies:
       '@types/react': 19.3.3
 
-  react-aria@3.54.0(patch_hash=43ecd2ec56eda95b009d5f2d5263bf5ec952ded2fce698d368107bdca8781520)(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
+  react-aria@3.54.0(patch_hash=e60bae36ae35e1f82dbe2ee44098af4fe95583ed38c6d57f9d901ae1322d0941)(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
       '@internationalized/date': 3.12.4
       '@internationalized/number': 3.6.10
