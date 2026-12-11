@@ -1625,7 +1625,7 @@ reader, used by api, worker and the CLI. The web process reads its own few varia
 
 ### The app image
 
-[`docker/Dockerfile`](docker/Dockerfile) builds on `node:24.23.0-trixie-slim`. It is never Alpine,
+[`docker/Dockerfile`](docker/Dockerfile) builds on `node:24.24.0-trixie-slim`. It is never Alpine,
 because onnxruntime-node has no musl build.
 
 **Stages**
