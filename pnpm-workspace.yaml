@@ -41,3 +41,8 @@ patchedDependencies:
 overrides:
   better-auth>vue: '0.0.0'
   better-auth>@tanstack/react-start: '0.0.0'
+
+minimumReleaseAgeExclude:
+  - '@playwright/test@1.66.0'
+  - playwright-core@1.66.0
+  - playwright@1.66.0
