@@ -7,7 +7,7 @@
 services:
   open-webui:
     # BSD-3 with a branding clause; the slim image has no bundled ML models.
-    image: ghcr.io/open-webui/open-webui:v0.13.5-slim@sha256:f5c36d2d6c39fa6dac100ef6907d741b9571ab3d7be2368a06fa6fc13c35e25f
+    image: ghcr.io/open-webui/open-webui:v0.14.0-slim@sha256:a1f53f3eef2c36ea9881940691eeed6a99fea48288485b78a8d3eba860814a1e
     environment:
       # One local admin, no sign-in: the checks drive its HTTP API.
       WEBUI_AUTH: 'False'
@@ -42,7 +42,7 @@ services:
   librechat-mongodb:
     # 9.0.4 or later: 8.0 up to 8.0.36 refuses to start on Ubuntu's 7.0 kernels, the GitHub
     # runners' included, since it cannot read their patch level (SERVER-131779, SERVER-136848).
-    image: mongo:9.0.8@sha256:f3ab7aaf2a3e69494655e418eb450569a0bb6a1a913c3dc624245a0000bfaf4b
+    image: mongo:9.0.9@sha256:798193aa1672bb8afd04afd2d1cca5db88e9f2f4a269215e984fbb9ecebcdee5
     command: ['mongod', '--noauth', '--quiet']
     healthcheck:
       test: ['CMD', 'mongosh', '--quiet', '--eval', 'db.adminCommand("ping").ok']
