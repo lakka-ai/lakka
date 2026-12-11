@@ -5,7 +5,7 @@
 # ourselves, from docker/caddy (ADR 0086): go.mod pins the release and the fixed modules, go.sum
 # every hash. Only the static binary goes into the image; nothing runs on Alpine.
 
-ARG GO_IMAGE=golang:1.27.4-trixie
+ARG GO_IMAGE=golang:1.27.5-trixie
 ARG DEBIAN_IMAGE=debian:trixie-slim
 
 FROM ${GO_IMAGE} AS caddy

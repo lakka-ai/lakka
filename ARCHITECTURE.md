@@ -104,7 +104,7 @@ its own image. `docker compose up` starts nine services; `backup` and `credentia
 | ---------------- | ------------------------------------- | ------------------------------- | ---------------------------------------------------------------------------- |
 | `init`           | `lakka init`                          | -                               | One-shot. Generates missing secrets, and the sandbox's keys (ADR 0004, 0118) |
 | `postgres`       | `pgvector/pgvector:0.8.7-pg18-trixie` | 5432 (internal)                 | Source of truth, including traces and usage                                  |
-| `valkey`         | `valkey/valkey:9.2.1-trixie`          | 6379 (internal)                 | Counters, rate limits, pub/sub (ADR 0009)                                    |
+| `valkey`         | `valkey/valkey:9.2.2-trixie`          | 6379 (internal)                 | Counters, rate limits, pub/sub (ADR 0009)                                    |
 | `api`            | `lakka api`                           | 3000 (internal)                 | Fastify: every HTTP route, the policy pipeline, the classifier               |
 | `worker`         | `lakka worker`                        | 3001 (health only)              | Migrations, pg-boss jobs, budget maintenance, partitions                     |
 | `web`            | `lakka web`                           | 3000 (internal)                 | TanStack Start SSR served by srvx (ADR 0015); no secrets mounted             |
@@ -137,7 +137,7 @@ test/          cross-package tests: boundaries, integration fixtures, e2e, patte
                compat, upgrade, sandbox, site
 models/        classifier weights (fetched, not committed; manifest and reference are committed)
 feed/          the signed price feed, `catalogue-v1.json` (ADR 0116)
-patches/       pnpm patches to dependencies (react-aria, ADR 0103; VitePress, ADR 0120)
+patches/       pnpm patches to dependencies (react-aria, ADR 0103 and 0130; VitePress, ADR 0120)
 docs/          specs, ADRs, gates, the operator guide, the site's landing page, the approved UI
                design
 ```
@@ -1488,6 +1488,8 @@ It has no privileged access: it is an HTTP client of the api, like any other.
     one shared list of axe exceptions is [`test/axe.ts`](test/axe.ts).
   - react-aria is patched so that a filtered list reports correct positions to screen readers
     (`patches/`, ADR 0103).
+    The same patch ends an overlay's enter or exit state when its animation is cancelled
+    (ADR 0130).
 - **Chat** ([`$workspaceId_.chat.tsx`](apps/web/src/routes/_app/workspaces/$workspaceId_.chat.tsx),
   [`lib/chat.ts`](apps/web/src/lib/chat.ts)).
   - It posts to `/v1/chat/completions` with the workspace and conversation headers and parses SSE
@@ -1625,7 +1627,7 @@ reader, used by api, worker and the CLI. The web process reads its own few varia
 
 ### The app image
 
-[`docker/Dockerfile`](docker/Dockerfile) builds on `node:24.23.0-trixie-slim`. It is never Alpine,
+[`docker/Dockerfile`](docker/Dockerfile) builds on `node:24.24.0-trixie-slim`. It is never Alpine,
 because onnxruntime-node has no musl build.
 
 **Stages**

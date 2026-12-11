@@ -1,0 +1,171 @@
+diff --git a/dist/private/collections/BaseCollection.cjs b/dist/private/collections/BaseCollection.cjs
+index 8385b7566ab8bc529f3586d22f90e19f43945915..fc56fa00b8acda43e6c252005c62c84e9e6cbc90 100644
+--- a/dist/private/collections/BaseCollection.cjs
++++ b/dist/private/collections/BaseCollection.cjs
+@@ -239,11 +239,15 @@ function $a76f1c7ecd25aae2$var$filterChildren(collection, newCollection, firstCh
+     ];
+     let firstNode = null;
+     let lastNode = null;
++    // lakka patch: a kept node is numbered among the kept siblings, not where it sat before
++    // filtering, so aria-posinset stays within aria-setsize (ADR 0103).
++    let index = 0;
+     let currentNode = collection.getItem(firstChildKey);
+     while(currentNode != null){
+         let newNode = currentNode.filter(collection, newCollection, filterFn);
+         if (newNode != null) {
+             newNode.nextKey = null;
++            newNode.index = index++;
+             if (lastNode) {
+                 newNode.prevKey = lastNode.key;
+                 lastNode.nextKey = newNode.key;
+diff --git a/dist/private/collections/BaseCollection.js b/dist/private/collections/BaseCollection.js
+index 7314ee28c93a197094e628e2d3fa0e6270f2ed9f..1d7c4fa687453ff35132b5b91119cb6d8fc28d9b 100644
+--- a/dist/private/collections/BaseCollection.js
++++ b/dist/private/collections/BaseCollection.js
+@@ -222,11 +222,15 @@ function $0c55dae31ace3277$var$filterChildren(collection, newCollection, firstCh
+     ];
+     let firstNode = null;
+     let lastNode = null;
++    // lakka patch: a kept node is numbered among the kept siblings, not where it sat before
++    // filtering, so aria-posinset stays within aria-setsize (ADR 0103).
++    let index = 0;
+     let currentNode = collection.getItem(firstChildKey);
+     while(currentNode != null){
+         let newNode = currentNode.filter(collection, newCollection, filterFn);
+         if (newNode != null) {
+             newNode.nextKey = null;
++            newNode.index = index++;
+             if (lastNode) {
+                 newNode.prevKey = lastNode.key;
+                 lastNode.nextKey = newNode.key;
+diff --git a/dist/private/collections/BaseCollection.mjs b/dist/private/collections/BaseCollection.mjs
+index 5ea826408fcfab67480ded085e6202d35e0d217f..2527596c3951a7bbdb7b55c1bcb1b3cc4d3d344f 100644
+--- a/dist/private/collections/BaseCollection.mjs
++++ b/dist/private/collections/BaseCollection.mjs
+@@ -227,11 +227,15 @@ function $6f0c29017aeec335$var$filterChildren(collection, newCollection, firstCh
+     ];
+     let firstNode = null;
+     let lastNode = null;
++    // lakka patch: a kept node is numbered among the kept siblings, not where it sat before
++    // filtering, so aria-posinset stays within aria-setsize (ADR 0103).
++    let index = 0;
+     let currentNode = collection.getItem(firstChildKey);
+     while(currentNode != null){
+         let newNode = currentNode.filter(collection, newCollection, filterFn);
+         if (newNode != null) {
+             newNode.nextKey = null;
++            newNode.index = index++;
+             if (lastNode) {
+                 newNode.prevKey = lastNode.key;
+                 lastNode.nextKey = newNode.key;
+diff --git a/dist/private/utils/animation.cjs b/dist/private/utils/animation.cjs
+index d1d39f1d01864649688fc18a7b95d08cc7210908..86e4b754ee48a96b49c5f35e71dc853a0340c791 100644
+--- a/dist/private/utils/animation.cjs
++++ b/dist/private/utils/animation.cjs
+@@ -80,6 +80,8 @@ function $f77f64616fa97613$export$45fda7c47f93fd48(ref, isOpen, onExit) {
+ }
+ function $f77f64616fa97613$var$useAnimation(ref, isActive, onStart, onEnd) {
+     let isActiveRef = (0, $9Rk9E$react.useRef)(null);
++    // lakka patch: the run whose animations are awaited, so an interrupted one is ignored (ADR 0130).
++    let currentRun = (0, $9Rk9E$react.useRef)(null);
+     let start = (0, $d6e22460ce4d6b26$exports.useEffectEvent)(onStart);
+     (0, $429333cab433657c$exports.useLayoutEffect)(()=>{
+         if (isActive && ref.current && isActiveRef.current !== isActive) {
+@@ -95,15 +97,20 @@ function $f77f64616fa97613$var$useAnimation(ref, isActive, onStart, onEnd) {
+                 onEnd();
+                 return;
+             }
+-            Promise.all([
++            // lakka patch: a cancelled animation rejects its finished promise, so wait for every
++            // promise to settle; the animation still ends (ADR 0130, adobe/react-spectrum#10783).
++            let run = {};
++            currentRun.current = run;
++            Promise.allSettled([
+                 startPromise,
+                 ...animations.map((a)=>a.finished)
+             ]).then(()=>{
+-                (0, $9Rk9E$reactdom.flushSync)(()=>{
++                if (currentRun.current === run) (0, $9Rk9E$reactdom.flushSync)(()=>{
+                     onEnd();
+                 });
+-            }).catch(()=>{});
++            });
+         }
++        if (!isActive) currentRun.current = null;
+         isActiveRef.current = isActive;
+     }, [
+         ref,
+diff --git a/dist/private/utils/animation.js b/dist/private/utils/animation.js
+index fd68f6ee38d80041dda176f276a428a90c817da6..1ddcbc33937ab35fac1d7192cf2a86c6daa948bd 100644
+--- a/dist/private/utils/animation.js
++++ b/dist/private/utils/animation.js
+@@ -73,6 +73,8 @@ function $3c19e3d939575a21$export$45fda7c47f93fd48(ref, isOpen, onExit) {
+ }
+ function $3c19e3d939575a21$var$useAnimation(ref, isActive, onStart, onEnd) {
+     let isActiveRef = (0, $7ueWv$useRef)(null);
++    // lakka patch: the run whose animations are awaited, so an interrupted one is ignored (ADR 0130).
++    let currentRun = (0, $7ueWv$useRef)(null);
+     let start = (0, $85567ef950781b7d$export$7f54fc3180508a52)(onStart);
+     (0, $53fed047b798be36$export$e5c5a5f917a5871c)(()=>{
+         if (isActive && ref.current && isActiveRef.current !== isActive) {
+@@ -88,15 +90,20 @@ function $3c19e3d939575a21$var$useAnimation(ref, isActive, onStart, onEnd) {
+                 onEnd();
+                 return;
+             }
+-            Promise.all([
++            // lakka patch: a cancelled animation rejects its finished promise, so wait for every
++            // promise to settle; the animation still ends (ADR 0130, adobe/react-spectrum#10783).
++            let run = {};
++            currentRun.current = run;
++            Promise.allSettled([
+                 startPromise,
+                 ...animations.map((a)=>a.finished)
+             ]).then(()=>{
+-                (0, $7ueWv$flushSync)(()=>{
++                if (currentRun.current === run) (0, $7ueWv$flushSync)(()=>{
+                     onEnd();
+                 });
+-            }).catch(()=>{});
++            });
+         }
++        if (!isActive) currentRun.current = null;
+         isActiveRef.current = isActive;
+     }, [
+         ref,
+diff --git a/dist/private/utils/animation.mjs b/dist/private/utils/animation.mjs
+index 19ec347e71c6fdd6a7a1ed6a71212d485f77c945..525ebb7ec8d31a0800db616e4e0d1849e8af1745 100644
+--- a/dist/private/utils/animation.mjs
++++ b/dist/private/utils/animation.mjs
+@@ -73,6 +73,8 @@ function $fcc7165e876206c6$export$45fda7c47f93fd48(ref, isOpen, onExit) {
+ }
+ function $fcc7165e876206c6$var$useAnimation(ref, isActive, onStart, onEnd) {
+     let isActiveRef = (0, $5MIG0$useRef)(null);
++    // lakka patch: the run whose animations are awaited, so an interrupted one is ignored (ADR 0130).
++    let currentRun = (0, $5MIG0$useRef)(null);
+     let start = (0, $fe16bffc7a557bf0$export$7f54fc3180508a52)(onStart);
+     (0, $c4867b2f328c2698$export$e5c5a5f917a5871c)(()=>{
+         if (isActive && ref.current && isActiveRef.current !== isActive) {
+@@ -88,15 +90,20 @@ function $fcc7165e876206c6$var$useAnimation(ref, isActive, onStart, onEnd) {
+                 onEnd();
+                 return;
+             }
+-            Promise.all([
++            // lakka patch: a cancelled animation rejects its finished promise, so wait for every
++            // promise to settle; the animation still ends (ADR 0130, adobe/react-spectrum#10783).
++            let run = {};
++            currentRun.current = run;
++            Promise.allSettled([
+                 startPromise,
+                 ...animations.map((a)=>a.finished)
+             ]).then(()=>{
+-                (0, $5MIG0$flushSync)(()=>{
++                if (currentRun.current === run) (0, $5MIG0$flushSync)(()=>{
+                     onEnd();
+                 });
+-            }).catch(()=>{});
++            });
+         }
++        if (!isActive) currentRun.current = null;
+         isActiveRef.current = isActive;
+     }, [
+         ref,

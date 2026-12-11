@@ -17,7 +17,9 @@ report=(--scanners vuln --severity HIGH,CRITICAL --exit-code 0 --no-progress --q
   --ignorefile /src/.trivyignore)
 
 echo "scan: dependencies (pnpm-lock.yaml)"
-run "$trivy" fs "${gate[@]}" /src
+# .claude can hold worktrees of other branches, each with its own older lockfile and go.mod;
+# they are not this tree's dependencies. A clean clone, as in CI, has none.
+run "$trivy" fs "${gate[@]}" --skip-dirs /src/.claude /src
 
 work=$(mktemp -d "${TMPDIR:-/tmp}/lakka-scan.XXXXXX")
 trap 'rm -rf "$work"' EXIT
