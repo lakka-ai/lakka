@@ -47,3 +47,4 @@ minimumReleaseAgeExclude:
   - '@playwright/test@1.66.0'
   - playwright-core@1.66.0
   - playwright@1.66.0
+  - fastify@5.12.9
