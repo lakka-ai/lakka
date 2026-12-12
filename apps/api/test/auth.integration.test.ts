@@ -84,8 +84,13 @@ afterAll(async () => {
 });
 
 let lastIp = 0;
-/** A fresh client address, so sign-in throttling in one test does not affect another. */
-const clientIp = () => `10.20.${Math.floor(++lastIp / 250)}.${lastIp % 250}`;
+/**
+ * A fresh client address, so sign-in throttling in one test does not affect another. They come
+ * from 198.51.100.0/24, away from the 10.x.x.x addresses the other test files draw (support.ts):
+ * those files share one Valkey with this one, and the throttling test below uses up an address
+ * for ten seconds. This file makes far fewer than 250 requests.
+ */
+const clientIp = () => `198.51.100.${++lastIp}`;
 
 async function newUser(): Promise<{ email: string; password: string; principal: Principal }> {
   const tag = randomBytes(4).toString('hex');
