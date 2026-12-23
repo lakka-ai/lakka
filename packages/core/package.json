@@ -29,7 +29,7 @@
     "@valkey/valkey-glide": "2.6.0",
     "better-auth": "1.7.31",
     "onnxruntime-node": "1.31.1",
-    "pg-boss": "12.41.0",
+    "pg-boss": "12.43.0",
     "pino": "10.4.0",
     "zod": "4.6.7"
   },
