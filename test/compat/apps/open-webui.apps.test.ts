@@ -1,3 +1,4 @@
+import { request } from 'node:http';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { readState } from '../state.ts';
 import type { CompatState } from '../state.ts';
@@ -38,16 +39,36 @@ async function streamed(res: Response): Promise<{ text: string; models: Set<stri
   return { text, models };
 }
 
+/**
+ * Signs in as an API client. Not with fetch: Node's fetch always sends Sec-Fetch-Mode, which Open
+ * WebUI takes for a browser on another origin and refuses since 0.14.2.
+ */
+function signIn(): Promise<{ status: number | undefined; body: string }> {
+  return new Promise((resolve, reject) => {
+    const req = request(
+      `${OPEN_WEBUI}/api/v1/auths/signin`,
+      { method: 'POST', headers: { 'content-type': 'application/json' } },
+      (res) => {
+        let body = '';
+        res.setEncoding('utf8');
+        res.on('data', (chunk: string) => {
+          body += chunk;
+        });
+        res.on('end', () => resolve({ status: res.statusCode, body }));
+        res.on('error', reject);
+      },
+    );
+    req.on('error', reject);
+    req.end(JSON.stringify({ email: '', password: '' }));
+  });
+}
+
 beforeAll(async () => {
   state = readState();
   // With sign-in off, Open WebUI makes its one local admin on the first sign-in.
-  const res = await fetch(`${OPEN_WEBUI}/api/v1/auths/signin`, {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ email: '', password: '' }),
-  });
-  if (!res.ok) throw new Error(`Open WebUI sign-in failed: ${res.status}`);
-  token = ((await res.json()) as { token: string }).token;
+  const res = await signIn();
+  if (res.status !== 200) throw new Error(`Open WebUI sign-in failed: ${res.status}`);
+  token = (JSON.parse(res.body) as { token: string }).token;
 });
 
 afterAll(async () => {
