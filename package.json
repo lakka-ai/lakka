@@ -48,20 +48,20 @@
     "@axe-core/playwright": "4.14.1",
     "@lakka/core": "workspace:*",
     "@lakka/db": "workspace:*",
-    "@modelcontextprotocol/server": "2.5.0",
-    "@playwright/test": "1.66.0",
-    "@testcontainers/postgresql": "12.2.2",
+    "@modelcontextprotocol/server": "2.6.0",
+    "@playwright/test": "1.66.1",
+    "@testcontainers/postgresql": "12.2.3",
     "@types/node": "24.19.4",
-    "openai": "7.72.0",
-    "oxfmt": "0.82.0",
-    "oxlint": "1.97.0",
-    "testcontainers": "12.2.2",
-    "typescript": "7.0.2",
+    "openai": "7.80.0",
+    "oxfmt": "0.84.0",
+    "oxlint": "1.99.0",
+    "testcontainers": "12.2.3",
+    "typescript": "7.1.2",
     "vitest": "5.1.2",
     "zod": "4.6.7"
   },
   "engines": {
     "node": ">=24.12.0 <25"
   },
-  "packageManager": "pnpm@12.29.0"
+  "packageManager": "pnpm@12.30.1"
 }
