@@ -198,7 +198,8 @@ export function createLogger(options: CreateLoggerOptions): RootLogger {
   // formatters.bindings only sees the root bindings, not those passed to child(). pino creates
   // each child with Object.create(parent), so this override is inherited by every descendant,
   // including the per-request loggers Fastify creates.
-  const protoChild = instance.child;
+  // Bound to one level type: `call` cannot infer through pino's generic signature.
+  const protoChild = instance.child<string>;
   instance.child = function child(this: PinoLogger, bindings, childOptions) {
     return protoChild.call(this, sanitizeFields(bindings), childOptions);
   } as typeof instance.child;
