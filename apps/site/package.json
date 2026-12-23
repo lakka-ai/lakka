@@ -15,6 +15,6 @@
     "@fontsource/atkinson-hyperlegible-next": "5.3.1",
     "@fontsource/newsreader": "5.3.1",
     "vitepress": "2.0.0-alpha.20",
-    "vue": "3.5.47"
+    "vue": "3.5.48"
   }
 }
