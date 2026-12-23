@@ -9,5 +9,5 @@ exec docker run --rm \
   --network "${COMPOSE_PROJECT_NAME:-lakka}_default" \
   -e LAKKA_COMPAT_API_BASE=http://caddy/v1 \
   -v "$PWD/test/compat:/compat:ro" \
-  python:3.13.9-slim-trixie \
+  python:3.13.18-slim-trixie \
   sh -c 'pip install --quiet --disable-pip-version-check --root-user-action=ignore -r /compat/python/requirements.txt && python /compat/python/check_sdk.py'
